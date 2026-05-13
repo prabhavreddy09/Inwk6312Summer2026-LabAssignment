@@ -1,0 +1,18 @@
+{% for interface in interface_list %}
+interface {{ interface.name }}
+description {{ interface.desc }}
+
+{%- if interface.uplink %}
+switchport mode trunk
+{% else %}
+switchport access vlan {{ interface.vlan }}
+switchport mode access
+{% endif %}
+
+{%- endfor %}{% for n in range(10) %}
+interface GigabitEthernet0/{{ n+1 }}
+description {{ interface.description }}
+switchport access vlan {{ interface.vlan }}
+switchport mode access
+
+{% endfor %}
